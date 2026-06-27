@@ -1,0 +1,59 @@
+{
+  "name": "vscode-ical",
+  "displayName": "iCal / vCard Viewer",
+  "description": "View .ics (iCalendar) and .vcf (vCard) files with a rich visual preview",
+  "version": "0.2.0",
+  "publisher": "heineiuo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/heineiuo/vscode-ical"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "scripts": {
+    "build": "esbuild ./extension.js --bundle --platform=node --external:vscode --outfile=dist/extension.js",
+    "package": "npm run build && vsce package --no-dependencies",
+    "publish": "npm run build && vsce publish --no-dependencies"
+  },
+  "activationEvents": [
+    "onCustomEditor:ical.icsViewer",
+    "onCustomEditor:ical.vcfViewer"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "ical.icsViewer",
+        "displayName": "iCalendar Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.ics"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "ical.vcfViewer",
+        "displayName": "vCard Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.vcf"
+          }
+        ],
+        "priority": "default"
+      }
+    ]
+  },
+  "dependencies": {
+    "ical.js": "^2.1.0"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.25.0"
+  }
+}
